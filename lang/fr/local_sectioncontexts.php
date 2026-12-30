@@ -14,16 +14,24 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Language strings of the local_sectioncontexts plugin.
+ *
+ * @package local_sectioncontexts
+ * @copyright Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-// Privacy
+// Privacy.
+$string['pluginname'] = 'Contextes de sections';
 $string['privacy:metadata'] = 'Le plugin local contextes de sections, ne stocke lui même aucune donnée personnelle.';
 
-$string['sectioncontexts:assignrole'] = 'Assigner un rôle à une section';
-$string['sectioncontexts:editsection'] = 'Modifier le contenu de la section';
-$string['sectioncontexts:caneditsections'] = 'Put modifier des sections dans le cours';
 $string['section'] = 'Section';
+$string['sectioncontexts:assignrole'] = 'Assigner un rôle à une section';
+$string['sectioncontexts:caneditsections'] = 'Put modifier des sections dans le cours';
+$string['sectioncontexts:editsection'] = 'Modifier le contenu de la section';
 
-$string['pluginname'] = 'Contextes de sections';

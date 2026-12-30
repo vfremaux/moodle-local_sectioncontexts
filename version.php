@@ -18,10 +18,10 @@
  * Version details.
  *
  * @package local_sectioncontexts
- * @category local
  * @author Valery Fremaux <valery.fremaux@gmail.com>
- * @date 2020/03/15
+ * Date 2020/03/15
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
+ * @copyright Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -38,4 +38,4 @@ $plugin->release = '4.5.0 (Build 2026021500)';
 $plugin->supported = [403, 405];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0000';
+$plugin->codeincrement = '4.5.0001';

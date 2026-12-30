@@ -9,3 +9,8 @@ written without spaces.
 Coding style: the header docblock of the PHP files is now followed by a single blank line.
 Coding style: useless MOODLE_INTERNAL checks are removed from the PHP files that only declare a class.
 Coding style: MOODLE_INTERNAL checks are added or moved before the first instruction of the included PHP files.
+
+=============== 2026021500 (X.X.0001) :
+
+Coding style: phpcs and phpmd fixes (docblocks, short arrays, language strings order, unused variables...). No
+functional change.

@@ -22,8 +22,14 @@ defined('MOODLE_INTERNAL') || die;
 
 require_once($CFG->dirroot.'/local/sectioncontexts/locallib.php');
 
+/**
+ * Xmldb local sectioncontexts uninstall.
+ * @return bool
+ * @package local_sectioncontexts
+ * @copyright Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 function xmldb_local_sectioncontexts_uninstall() {
-    global $DB, $CFG;
 
     remove_section_contexts();
     remove_section_contexts_capabilities();

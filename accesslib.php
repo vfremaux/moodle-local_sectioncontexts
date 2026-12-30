@@ -17,19 +17,25 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
-// EXPER+
-/** Course section context level - one instances for each course section*/
+// EXPER+.
+/**
+ * Course section context level - one instance for each course section.
+ *
+ * @package local_sectioncontexts
+ * @copyright Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 if (!defined('CONTEXT_COURSE_SECTION')) {
     define('CONTEXT_COURSE_SECTION', 60);
 }
-// EXPER-
+// EXPER.
 
 /**
  * Local functions for this module
  *
  * @package    report_trainingsessions
- * @category   report
  * @author     Valery Fremaux (valery.fremaux@gmail.com)
  * @version    moodle 2.x
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -38,16 +44,19 @@ if (!defined('CONTEXT_COURSE_SECTION')) {
 /**
  * Course section context class
  *
- * @package   core_access
+ * @package   local_sectioncontexts
  * @category  access
  * @copyright Valery Fremaux
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @since     Moodle 2.2
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class context_course_section extends context {
 
+    /** @var object Course. */
     protected $course;
 
+    /** @var mixed Section. */
     protected $section;
 
     /**
@@ -79,6 +88,7 @@ class context_course_section extends context {
      * @param boolean $withprefix whether to prefix the name of the context with Course
      * @param boolean $short whether to use the short name of the thing.
      * @return string the human readable context name.
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function get_context_name($withprefix = true, $short = false, $escape = true) {
 
@@ -92,13 +102,16 @@ class context_course_section extends context {
         if ($this->_instanceid == SITEID) {
             $name = get_string('frontpage', 'admin');
         } else {
-            if ($withprefix){
+            if ($withprefix) {
                 $name = get_string('section', 'local_sectioncontexts').': ';
             }
             if (!$escape) {
-                $name .= format_string($this->course->shortname.'§'.$this->section->name, true, array('context' => $this, 'escape' => false));
+                $name .= format_string($this->course->shortname.'§'.$this->section->name, true, [
+                    'context' => $this,
+                    'escape' => false,
+                ]);
             } else {
-                $name .= format_string($this->course->shortname.'§'.$this->section->name, true, array('context' => $this));
+                $name .= format_string($this->course->shortname.'§'.$this->section->name, true, ['context' => $this]);
             }
         }
         return $name;
@@ -111,7 +124,7 @@ class context_course_section extends context {
      */
     public function get_url() {
         if ($this->_instanceid != SITEID) {
-            return new moodle_url('/course/view.php', array('id' => $this->course->id, 'section' => $this->_instanceid));
+            return new moodle_url('/course/view.php', ['id' => $this->course->id, 'section' => $this->_instanceid]);
         }
 
         return new moodle_url('/');
@@ -125,9 +138,9 @@ class context_course_section extends context {
     public function get_capabilities(string $sort = self::DEFAULT_CAPABILITY_SORT) {
         global $DB;
 
-        $sort = 'ORDER BY contextlevel,component,name';   // To group them sensibly for display
+        $sort = 'ORDER BY contextlevel,component,name';   // To group them sensibly for display.
 
-        $params = array();
+        $params = [];
         $sql = "SELECT *
                   FROM {capabilities}
                  WHERE contextlevel IN (".CONTEXT_COURSE_SECTION.",".CONTEXT_MODULE.",".CONTEXT_BLOCK.")";
@@ -140,6 +153,7 @@ class context_course_section extends context {
      *
      * @param bool $strict true means throw exception if not found, false means return false if not found
      * @return context_course context of the enclosing course, null if not found or exception
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function get_course_context($strict = true) {
         if (!isset($this->course)) {
@@ -150,10 +164,18 @@ class context_course_section extends context {
         return context_course::instance($this->get_course()->id);
     }
 
+    /**
+     * Get course.
+     * @return mixed
+     */
     public function get_course() {
         return $this->course;
     }
 
+    /**
+     * Get section.
+     * @return mixed
+     */
     public function get_section() {
         return $this->section;
     }
@@ -165,6 +187,7 @@ class context_course_section extends context {
      * @param int $courseid id from {course} table
      * @param int $strictness
      * @return context_course context instance
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public static function instance($sectionid, $strictness = MUST_EXIST) {
         global $DB;
@@ -179,7 +202,7 @@ class context_course_section extends context {
             return false;
         }
 
-        if (!$record = $DB->get_record('context', array('contextlevel' => CONTEXT_COURSE_SECTION, 'instanceid' => $sectionid))) {
+        if (!$record = $DB->get_record('context', ['contextlevel' => CONTEXT_COURSE_SECTION, 'instanceid' => $sectionid])) {
             $parentcontext = context_course::instance($section->course);
             $record = context::insert_context_record(CONTEXT_COURSE_SECTION, $section->id, $parentcontext->path);
         }
@@ -195,28 +218,38 @@ class context_course_section extends context {
         return false;
     }
 
+    /**
+     * Internals.
+     * @param int $sectionid
+     * @return array
+     */
     protected function internals($sectionid = 0) {
         global $DB;
 
         if ($sectionid == 0) {
             $sectionid = $this->instanceid;
         }
-        $section = $DB->get_record('course_sections', array('id' => $sectionid), 'id,course,name');
+        $section = $DB->get_record('course_sections', ['id' => $sectionid], 'id,course,name');
         if (!$section) {
             return [null, null];
         }
-        $course = $DB->get_record('course', array('id' => $section->course));
+        $course = $DB->get_record('course', ['id' => $section->course]);
         return [$section, $course];
     }
 
+    /**
+     * Static internals.
+     * @param int $sectionid
+     * @return array
+     */
     protected static function static_internals($sectionid) {
         global $DB;
 
-        $section = $DB->get_record('course_sections', array('id' => $sectionid), 'id,course,name');
+        $section = $DB->get_record('course_sections', ['id' => $sectionid], 'id,course,name');
         if (!$section) {
             return [null, null];
         }
-        $course = $DB->get_record('course', array('id' => $section->course));
+        $course = $DB->get_record('course', ['id' => $section->course]);
         return [$section, $course];
     }
 
@@ -265,21 +298,22 @@ class context_course_section extends context {
     protected static function build_paths($force) {
         global $DB;
 
-        if ($force or $DB->record_exists_select('context', "contextlevel = ".CONTEXT_COURSE_SECTION." AND (depth = 0 OR path IS NULL)")) {
+        if ($force || $DB->record_exists_select(
+            'context',
+            "contextlevel = ".CONTEXT_COURSE_SECTION." AND (depth = 0 OR path IS NULL)"
+        )) {
             if ($force) {
-                $ctxemptyclause = $emptyclause = '';
+                $ctxemptyclause = '';
             } else {
                 $ctxemptyclause = "AND (ctx.path IS NULL OR ctx.depth = 0)";
-                $emptyclause    = "AND ({context}.path IS NULL OR {context}.depth = 0)";
             }
 
-            $base = '/'.SYSCONTEXTID;
-
-            // standard course sections
+            // Standard course sections.
             $sql = "INSERT INTO {context_temp} (id, path, depth, locked)
                     SELECT ctx.id, ".$DB->sql_concat('pctx.path', "'/'", 'ctx.id').", pctx.depth+1, ctx.locked
                       FROM {context} ctx
-                      JOIN {course_sections} s ON (s.id = ctx.instanceid AND ctx.contextlevel = ".CONTEXT_COURSE_SECTION." AND s.course <> 0)
+                      JOIN {course_sections} s
+                        ON (s.id = ctx.instanceid AND ctx.contextlevel = ".CONTEXT_COURSE_SECTION." AND s.course <> 0)
                       JOIN {context} pctx ON (pctx.instanceid = s.course AND pctx.contextlevel = ".CONTEXT_COURSE.")
                      WHERE pctx.path IS NOT NULL AND pctx.depth > 0
                            $ctxemptyclause";

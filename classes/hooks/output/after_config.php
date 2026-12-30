@@ -18,6 +18,8 @@
  * Hooks implementation.
  *
  * @package    local_sectioncontexts
+ * @copyright Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace local_sectioncontexts\hook\output;
@@ -25,16 +27,21 @@ namespace local_sectioncontexts\hook\output;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot.'/local/sectioncontexts/accesslib.php');
 
+/**
+ * After config class.
+ */
 class after_config {
 
     /**
      * Hook does nothing in itself, but ensures the local_sectioncontexts/accesslib.php is loaded
      * in early stages for constant definitions.
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public static function callback(\core\hook\output\after_config $hook): void {
         assert(1);

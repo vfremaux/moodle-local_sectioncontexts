@@ -23,7 +23,13 @@
 
 defined('MOODLE_EARLY_INTERNAL') || defined('MOODLE_INTERNAL') || die();
 
-// EXPER+
-/** Course section context level - one instances for each course section*/
+// EXPER+.
+/**
+ * Course section context level - one instance for each course section.
+ *
+ * @package local_sectioncontexts
+ * @copyright Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 define('CONTEXT_COURSE_SECTION', 60);
-// EXPER-
+// EXPER.

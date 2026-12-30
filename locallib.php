@@ -14,27 +14,41 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Local library functions of the local_sectioncontexts plugin.
+ *
+ * @package local_sectioncontexts
+ * @copyright Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Init section contexts.
+ */
 function init_section_contexts() {
     global $DB;
-    static $COURSECTXS = [];
+    static $coursectxs = [];
 
     $sections = $DB->get_records('course_sections', []);
     foreach ($sections as $section) {
         $ctx = new StdClass;
         $ctx->contextlevel = CONTEXT_COURSE_SECTION;
         $ctx->instanceid = $section->id;
-        if (!array_key_exists($section->course, $COURSECTXS)) {
-            $COURSECTXS[$section->course] = $DB->get_record('context', ['instanceid' => $section->course, 'contextlevel' => CONTEXT_COURSE]);
+        if (!array_key_exists($section->course, $coursectxs)) {
+            $coursectxs[$section->course] = $DB->get_record('context', [
+                'instanceid' => $section->course,
+                'contextlevel' => CONTEXT_COURSE,
+            ]);
         }
-        $ctx->path = $COURSECTXS[$section->course]->path;
-        $ctx->depth = $COURSECTXS[$section->course]->depth + 1;
-        $ctx->locked = $COURSECTXS[$section->course]->locked;
+        $ctx->path = $coursectxs[$section->course]->path;
+        $ctx->depth = $coursectxs[$section->course]->depth + 1;
+        $ctx->locked = $coursectxs[$section->course]->locked;
 
-        // First record to get ID;
+        /* First record to get ID; */
         $ctx->id = $DB->insert_record('context', $ctx);
 
         $ctx->path .= '/'.$ctx->id;
@@ -43,6 +57,9 @@ function init_section_contexts() {
     }
 }
 
+/**
+ * Remove section contexts.
+ */
 function remove_section_contexts() {
     global $DB;
 
@@ -55,6 +72,9 @@ function remove_section_contexts() {
     }
 }
 
+/**
+ * Remove section contexts capabilities.
+ */
 function remove_section_contexts_capabilities() {
     global $DB;
 

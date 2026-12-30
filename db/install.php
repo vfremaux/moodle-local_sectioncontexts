@@ -22,8 +22,14 @@ defined('MOODLE_INTERNAL') || die;
 
 require_once($CFG->dirroot.'/local/sectioncontexts/locallib.php');
 
+/**
+ * Xmldb local sectioncontexts install.
+ * @return bool
+ * @package local_sectioncontexts
+ * @copyright Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 function xmldb_local_sectioncontexts_install() {
-    global $DB, $CFG;
 
     init_section_contexts();
 

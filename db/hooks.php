@@ -18,6 +18,8 @@
  * Hook listener callbacks for aws sms gateway.
  *
  * @package    local_sectioncontexts
+ * @copyright Valery Fremaux
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -29,6 +31,6 @@ defined('MOODLE_INTERNAL') || die();
 $callbacks = [
     [
         'hook' => \local_sectioncontexts\hook\output\after_config::class,
-        'callback' => \local_sectioncontexts\hook\output\after_config::class . '::callback',
+        'callback' => \local_sectioncontexts\hook\output\after_config::class.'::callback',
     ],
 ];
