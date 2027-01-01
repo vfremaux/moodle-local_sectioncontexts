@@ -34,4 +34,3 @@ $string['section'] = 'Section';
 $string['sectioncontexts:assignrole'] = 'Assigner un rôle à une section';
 $string['sectioncontexts:caneditsections'] = 'Put modifier des sections dans le cours';
 $string['sectioncontexts:editsection'] = 'Modifier le contenu de la section';
-

@@ -37,7 +37,6 @@ require_once($CFG->dirroot.'/local/sectioncontexts/accesslib.php');
  * After config class.
  */
 class after_config {
-
     /**
      * Hook does nothing in itself, but ensures the local_sectioncontexts/accesslib.php is loaded
      * in early stages for constant definitions.

@@ -35,7 +35,7 @@ function init_section_contexts() {
 
     $sections = $DB->get_records('course_sections', []);
     foreach ($sections as $section) {
-        $ctx = new StdClass;
+        $ctx = new StdClass();
         $ctx->contextlevel = CONTEXT_COURSE_SECTION;
         $ctx->instanceid = $section->id;
         if (!array_key_exists($section->course, $coursectxs)) {
@@ -66,7 +66,7 @@ function remove_section_contexts() {
     $sectioncontextids = $DB->get_records_menu('context', ['contextlevel' => CONTEXT_COURSE_SECTION], 'id', 'id,id');
     $DB->delete_records('context', ['contextlevel' => CONTEXT_COURSE_SECTION]);
     if ($sectioncontextids) {
-        list($insql, $params) = $DB->get_in_or_equal(array_values($sectioncontextids));
+        [$insql, $params] = $DB->get_in_or_equal(array_values($sectioncontextids));
         $select = "contextid $insql";
         $DB->delete_records_select('role_capabilities', $select, $params);
     }
@@ -81,7 +81,7 @@ function remove_section_contexts_capabilities() {
     $sectionrelatedcaps = $DB->get_records_menu('capabilities', ['contextlevel' => CONTEXT_COURSE_SECTION], 'id', 'id,name');
     $DB->delete_records('capabilities', ['contextlevel' => CONTEXT_COURSE_SECTION]);
     if ($sectionrelatedcaps) {
-        list($insql, $params) = $DB->get_in_or_equal(array_values($sectionrelatedcaps));
+        [$insql, $params] = $DB->get_in_or_equal(array_values($sectionrelatedcaps));
         $select = "capability $insql";
         $DB->delete_records_select('role_capabilities', $select, $params);
     }

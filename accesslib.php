@@ -52,7 +52,6 @@ if (!defined('CONTEXT_COURSE_SECTION')) {
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class context_course_section extends context {
-
     /** @var object Course. */
     protected $course;
 
@@ -93,7 +92,7 @@ class context_course_section extends context {
     public function get_context_name($withprefix = true, $short = false, $escape = true) {
 
         if (!isset($this->course)) {
-            list($section, $course) = $this->internals();
+            [$section, $course] = $this->internals();
             $this->section = $section;
             $this->course = $course;
         }
@@ -157,7 +156,7 @@ class context_course_section extends context {
      */
     public function get_course_context($strict = true) {
         if (!isset($this->course)) {
-            list($section, $course) = $this->internals();
+            [$section, $course] = $this->internals();
             $this->course = $course;
             $this->section = $section;
         }
@@ -196,7 +195,7 @@ class context_course_section extends context {
             return $context;
         }
 
-        list($section, $course) = self::static_internals($sectionid);
+        [$section, $course] = self::static_internals($sectionid);
 
         if (!$section) {
             return false;
@@ -298,10 +297,12 @@ class context_course_section extends context {
     protected static function build_paths($force) {
         global $DB;
 
-        if ($force || $DB->record_exists_select(
-            'context',
-            "contextlevel = ".CONTEXT_COURSE_SECTION." AND (depth = 0 OR path IS NULL)"
-        )) {
+        if (
+            $force || $DB->record_exists_select(
+                'context',
+                "contextlevel = ".CONTEXT_COURSE_SECTION." AND (depth = 0 OR path IS NULL)"
+            )
+        ) {
             if ($force) {
                 $ctxemptyclause = '';
             } else {
